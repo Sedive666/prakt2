@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ sneakers.name }} — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>{{ sneakers.name }}</h1>
+
+    {% if sneakers.photo %}
+        <img src="{{ sneakers.photo.url }}" alt="{{ sneakers.name }}" style="max-width:320px; display:block; margin:12px 0;">
+    {% endif %}
+
+    <p>{{ sneakers.description }}</p>
+    <p>Цена: {{ sneakers.price }} рублей</p>
+    <p>Размер: {{ sneakers.size|default:"—" }}</p>
+    <p>Цвет: {{ sneakers.color }}</p>
+    <p>Доступность к покупке: {% if sneakers.is_exists %}Да{% else %}Нет{% endif %}</p>
+    <p>Категория: {{ sneakers.category }}</p>
+    <p>Бренд: {{ sneakers.brand }}</p>
+    <p>Коллекции: {% for collection in sneakers.collection.all %}{{ collection.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</p>
+
+    {% if sneakers.images.all %}
+        <h2>Дополнительные фото</h2>
+        {% for img in sneakers.images.all %}
+            <img src="{{ img.image.url }}" alt="{{ sneakers.name }}" style="max-width:200px; margin:6px;">
+        {% endfor %}
+    {% endif %}
+
+    <p>
+        <a href="{% url 'sneakers_update' sneakers.pk %}" class="btn">Редактировать</a>
+        <a href="{% url 'sneakers_delete' sneakers.pk %}" class="btn">Удалить</a>
+    </p>
+    <a href="{% url 'sneakers_list' %}">Вернуться к каталогу кроссовок</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ collection.name }} — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>{{ collection.name }}</h1>
+    <p>{{ collection.description }}</p>
+
+    <p>
+        <a href="{% url 'collection_update' collection.pk %}" class="btn">Редактировать</a>
+        <a href="{% url 'collection_delete' collection.pk %}" class="btn">Удалить</a>
+    </p>
+    <a href="{% url 'collection_list' %}">Вернуться к списку коллекций</a>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Коллекции — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Коллекции</h1>
+    <a href="{% url 'collection_create' %}" class="btn">Добавить коллекцию</a>
+
+    <ul class="plain">
+        {% for collection in collection_list %}
+            <li>
+                <a href="{% url 'collection_detail' collection.pk %}">{{ collection.name }}</a>
+                [<a href="{% url 'collection_update' collection.pk %}">Редактировать</a>]
+                [<a href="{% url 'collection_delete' collection.pk %}">Удалить</a>]
+            </li>
+        {% empty %}
+            <li>Пока нет ни одной коллекции. <a href="{% url 'collection_create' %}">Добавить первую</a>.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'manage' %}">Вернуться к управлению</a>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Размер EU {{ size.eu_size }} — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Размер EU {{ size.eu_size }}</h1>
+    <p>Размер US: {{ size.us_size|default:"—" }}</p>
+    <p>Длина стопы: {{ size.length_cm|default:"—" }} см</p>
+
+    <p>
+        <a href="{% url 'size_update' size.pk %}" class="btn">Редактировать</a>
+        <a href="{% url 'size_delete' size.pk %}" class="btn">Удалить</a>
+    </p>
+    <a href="{% url 'size_list' %}">Вернуться к списку размеров</a>
+{% endblock %}

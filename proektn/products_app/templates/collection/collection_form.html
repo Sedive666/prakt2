@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form.instance.pk %}Редактировать коллекцию{% else %}Добавить коллекцию{% endif %} — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>{% if form.instance.pk %}Редактировать коллекцию{% else %}Добавить коллекцию{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Сохранить</button>
+    </form>
+    <a href="{% url 'collection_list' %}">Вернуться к списку коллекций</a>
+{% endblock %}

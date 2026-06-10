@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Размеры — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Размеры</h1>
+    <a href="{% url 'size_create' %}" class="btn">Добавить размер</a>
+
+    <ul class="plain">
+        {% for size in size_list %}
+            <li>
+                <a href="{% url 'size_detail' size.pk %}">EU {{ size.eu_size }}</a>
+                {% if size.us_size %}/ US {{ size.us_size }}{% endif %}
+                [<a href="{% url 'size_update' size.pk %}">Редактировать</a>]
+                [<a href="{% url 'size_delete' size.pk %}">Удалить</a>]
+            </li>
+        {% empty %}
+            <li>Пока нет ни одного размера. <a href="{% url 'size_create' %}">Добавить первый</a>.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'manage' %}">Вернуться к управлению</a>
+{% endblock %}

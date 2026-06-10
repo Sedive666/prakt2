@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Бренды — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Бренды</h1>
+    <a href="{% url 'brand_create' %}" class="btn">Добавить бренд</a>
+
+    <ul class="plain">
+        {% for brand in brand_list %}
+            <li>
+                <a href="{% url 'brand_detail' brand.pk %}">{{ brand.name }}</a>
+                {% if brand.country %}({{ brand.country }}){% endif %}
+                [<a href="{% url 'brand_update' brand.pk %}">Редактировать</a>]
+                [<a href="{% url 'brand_delete' brand.pk %}">Удалить</a>]
+            </li>
+        {% empty %}
+            <li>Пока нет ни одного бренда. <a href="{% url 'brand_create' %}">Добавить первый</a>.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'manage' %}">Вернуться к управлению</a>
+{% endblock %}

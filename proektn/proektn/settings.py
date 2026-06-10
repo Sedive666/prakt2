@@ -76,8 +76,12 @@ WSGI_APPLICATION = 'proektn.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': config('DB_NAME_PGSQL'),
+        'USER': config('DB_USERNAME_PGSQL'),
+        'PASSWORD': config('DB_PASSWORD_PGSQL'),
+        'HOST': config('DB_HOST_PGSQL'),
+        'PORT': config('DB_PORT_PGSQL'),
     }
 }
 
@@ -117,3 +121,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить модель — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Удалить модель "{{ sneakers.name }}"?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Удалить</button>
+    </form>
+    <a href="{% url 'sneakers_list' %}">Вернуться к каталогу кроссовок</a>
+{% endblock %}

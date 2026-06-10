@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Управление каталогом — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Управление каталогом</h1>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Кроссовки</h3>
+            <p>Товары магазина с фотографиями.</p>
+            <a href="{% url 'sneakers_list' %}" class="btn">Открыть</a>
+        </div>
+        <div class="card">
+            <h3>Категории</h3>
+            <p>Типы кроссовок: беговые, баскетбольные и т.д.</p>
+            <a href="{% url 'category_list' %}" class="btn">Открыть</a>
+        </div>
+        <div class="card">
+            <h3>Бренды</h3>
+            <p>Производители кроссовок с логотипами.</p>
+            <a href="{% url 'brand_list' %}" class="btn">Открыть</a>
+        </div>
+        <div class="card">
+            <h3>Коллекции</h3>
+            <p>Линейки моделей (Air Max, Jordan и др.).</p>
+            <a href="{% url 'collection_list' %}" class="btn">Открыть</a>
+        </div>
+        <div class="card">
+            <h3>Размеры</h3>
+            <p>Размерная сетка EU / US.</p>
+            <a href="{% url 'size_list' %}" class="btn">Открыть</a>
+        </div>
+    </div>
+{% endblock %}

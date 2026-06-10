@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Категории — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Категории</h1>
+    <a href="{% url 'category_create' %}" class="btn">Добавить категорию</a>
+
+    <ul class="plain">
+        {% for category in category_list %}
+            <li>
+                <a href="{% url 'category_detail' category.pk %}">{{ category.name }}</a>
+                [<a href="{% url 'category_update' category.pk %}">Редактировать</a>]
+                [<a href="{% url 'category_delete' category.pk %}">Удалить</a>]
+            </li>
+        {% empty %}
+            <li>Пока нет ни одной категории. <a href="{% url 'category_create' %}">Добавить первую</a>.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'manage' %}">Вернуться к управлению</a>
+{% endblock %}

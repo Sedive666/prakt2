@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ brand.name }} — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>{{ brand.name }}</h1>
+
+    {% if brand.logo %}
+        <img src="{{ brand.logo.url }}" alt="{{ brand.name }}" style="max-width:240px; display:block; margin:12px 0;">
+    {% endif %}
+
+    <p>Страна: {{ brand.country|default:"—" }}</p>
+    <p>{{ brand.description }}</p>
+
+    <p>
+        <a href="{% url 'brand_update' brand.pk %}" class="btn">Редактировать</a>
+        <a href="{% url 'brand_delete' brand.pk %}" class="btn">Удалить</a>
+    </p>
+    <a href="{% url 'brand_list' %}">Вернуться к списку брендов</a>
+{% endblock %}

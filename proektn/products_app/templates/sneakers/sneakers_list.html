@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог кроссовок — magage.ru{% endblock %}
+
+{% block content %}
+    <h1>Каталог кроссовок</h1>
+    <a href="{% url 'sneakers_create' %}" class="btn">Добавить новую модель</a>
+
+    <div class="grid">
+        {% for sneakers in sneakers_list %}
+            <div class="card">
+                {% if sneakers.photo %}
+                    <img src="{{ sneakers.photo.url }}" alt="{{ sneakers.name }}" style="width:100%; height:180px; object-fit:cover; margin-bottom:10px;">
+                {% endif %}
+                <h3><a href="{% url 'sneakers_detail' sneakers.pk %}">{{ sneakers.name }}</a></h3>
+                <p>{{ sneakers.brand }} · {{ sneakers.color }}</p>
+                <p>Размер: {{ sneakers.size|default:"—" }}</p>
+                <div class="price">{{ sneakers.price }} ₽</div>
+                <p>
+                    <a href="{% url 'sneakers_detail' sneakers.pk %}">Подробнее</a> ·
+                    <a href="{% url 'sneakers_update' sneakers.pk %}">Редактировать</a> ·
+                    <a href="{% url 'sneakers_delete' sneakers.pk %}">Удалить</a>
+                </p>
+            </div>
+        {% empty %}
+            <p>Пока нет ни одной модели. <a href="{% url 'sneakers_create' %}">Добавьте первую</a>.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
