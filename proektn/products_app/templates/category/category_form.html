@@ -1,6 +1,7 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
+{% load static %}
 
-{% block title %}{% if form.instance.pk %}Редактировать категорию{% else %}Добавить категорию{% endif %} — magage.ru{% endblock %}
+{% block title_name %}{% if form.instance.pk %}Редактировать категорию{% else %}Добавить категорию{% endif %} — magage.ru{% endblock %}
 
 {% block content %}
     <h1>{% if form.instance.pk %}Редактировать категорию{% else %}Добавить категорию{% endif %}</h1>
